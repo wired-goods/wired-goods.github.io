@@ -5,99 +5,202 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wired Goods — Discover Better Tech</title>
 <meta name="description" content="Wired Goods: AI, gadgets and gaming tech explained in real-life simulations. Quality tech. Better value.">
+<meta name="theme-color" content="#020610">
 <style>
 :root{
-  --bg:#04101f; --bg2:#071a30; --card:#0a2440; --card2:#0d2c4e;
-  --ink:#eaf4ff; --muted:#9fc0dd; --accent:#2ea6ff; --accent2:#37e0c8;
-  --warn:#ffb347; --bad:#ff6b6b; --good:#3ddc84; --radius:18px;
+  --bg:#020610; --bg2:#04101f; --ink:#eaf6ff; --muted:#93b8d8;
+  --cyan:#22d3ee; --blue:#2ea6ff; --violet:#8b5cf6; --teal:#37e0c8;
+  --warn:#ffb347; --bad:#ff6b6b; --good:#3ddc84; --radius:20px;
+  --glass:rgba(10,32,58,.55); --line:rgba(34,211,238,.28);
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:linear-gradient(180deg,var(--bg),var(--bg2) 40%,var(--bg));color:var(--ink);
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1100px 600px at 85% -10%,rgba(139,92,246,.20),transparent 60%),
+  radial-gradient(900px 550px at 8% 12%,rgba(34,211,238,.16),transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg2) 45%,var(--bg));
+  color:var(--ink);overflow-x:hidden;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
-a{color:var(--accent);text-decoration:none}
-.wrap{max-width:980px;margin:0 auto;padding:0 18px 64px}
-header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);
-  background:rgba(4,16,31,.82);border-bottom:1px solid rgba(46,166,255,.25)}
-.nav{max-width:980px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px}
-.logo{font-weight:800;font-size:1.15rem;letter-spacing:.02em}
-.logo span{color:var(--accent)}
-.nav nav{margin-left:auto;display:flex;gap:16px;font-size:.92rem}
-.nav nav a{color:var(--muted)} .nav nav a:hover{color:var(--ink)}
-.hero{padding:52px 0 30px;text-align:center}
-.hero .plug{font-size:2.6rem}
-.hero h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.1;margin:10px 0}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero p{color:var(--muted);max-width:560px;margin:0 auto 22px;font-size:1.05rem}
-.btn{display:inline-block;background:var(--accent);color:#02101f;font-weight:700;
-  padding:13px 26px;border-radius:999px;font-size:1rem}
-.btn:hover{background:var(--accent2)}
-.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);margin-left:8px}
-.tags{margin-top:20px;color:var(--muted);font-size:.95rem}
-section{margin-top:52px}
-h2{font-size:clamp(1.4rem,4.5vw,2rem);margin-bottom:6px}
-.sub{color:var(--muted);margin-bottom:20px}
-.card{background:linear-gradient(160deg,var(--card2),var(--card));
-  border:1px solid rgba(46,166,255,.28);border-radius:var(--radius);padding:22px}
-/* --- Charger sim --- */
-.sim-grid{display:grid;gap:16px}
-@media(min-width:720px){.sim-grid{grid-template-columns:1fr 1fr}}
-.sim h3{font-size:.95rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 0 8px}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(rgba(34,211,238,.055) 1px,transparent 1px),
+             linear-gradient(90deg,rgba(34,211,238,.055) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%);
+          mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%)}
+#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.75}
+a{color:var(--cyan);text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 18px 64px}
+/* ---------- Nav ---------- */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+  background:rgba(2,8,20,.68);border-bottom:1px solid var(--line);
+  box-shadow:0 1px 24px rgba(34,211,238,.12)}
+.nav{max-width:1040px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px}
+.logo{font-weight:900;font-size:1.12rem;letter-spacing:.14em;text-transform:uppercase}
+.logo span{background:linear-gradient(90deg,var(--cyan),var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);
+  box-shadow:0 0 10px var(--teal);margin-right:8px;animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.nav nav{margin-left:auto;display:flex;gap:18px;font-size:.88rem;font-family:var(--mono)}
+.nav nav a{color:var(--muted)} .nav nav a:hover{color:var(--cyan);text-shadow:0 0 12px rgba(34,211,238,.8)}
+@media(max-width:640px){.nav nav{gap:12px;font-size:.8rem}.nav nav a:nth-child(3){display:none}}
+/* ---------- Hero ---------- */
+.hero{padding:64px 0 34px;text-align:center;position:relative}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;color:var(--cyan)}
+.hero .plug{font-size:3rem;margin-top:14px;filter:drop-shadow(0 0 18px rgba(34,211,238,.75));
+  animation:float 4s ease-in-out infinite;display:inline-block}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.hero h1{font-size:clamp(2.3rem,8vw,4.1rem);line-height:1.04;margin:12px 0 14px;
+  font-weight:900;letter-spacing:.01em;text-transform:uppercase}
+.hero h1 em{font-style:normal;background:linear-gradient(92deg,var(--cyan),var(--blue) 45%,var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(46,166,255,.45))}
+.hero p{color:var(--muted);max-width:600px;margin:0 auto 26px;font-size:1.06rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-block;font-weight:800;padding:14px 26px;border-radius:999px;font-size:.98rem;
+  color:#02101f;background:linear-gradient(92deg,var(--cyan),var(--blue));
+  box-shadow:0 0 0 1px rgba(34,211,238,.5),0 8px 30px rgba(34,211,238,.35);
+  transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(34,211,238,.8),0 12px 38px rgba(34,211,238,.55)}
+.btn.ghost{background:rgba(10,32,58,.45);color:var(--cyan);border:1px solid var(--line);
+  box-shadow:inset 0 0 18px rgba(34,211,238,.08);backdrop-filter:blur(8px)}
+.btn.ghost:hover{border-color:var(--cyan)}
+.tags{margin-top:24px;color:var(--muted);font-size:.88rem;font-family:var(--mono);letter-spacing:.04em}
+.tags b{color:var(--teal);font-weight:600}
+/* ---------- Sections / cards ---------- */
+section{margin-top:60px;scroll-margin-top:84px}
+.kicker{font-family:var(--mono);font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+h2{font-size:clamp(1.5rem,4.6vw,2.15rem);font-weight:900;letter-spacing:.01em;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:20px;max-width:680px}
+.card{background:linear-gradient(160deg,rgba(16,48,84,.62),rgba(6,22,42,.62));
+  border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(234,246,255,.08),0 0 34px rgba(34,211,238,.07)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+/* ---------- Sims shared ---------- */
+.sim-grid{display:grid;gap:20px}
+@media(min-width:760px){.sim-grid{grid-template-columns:1fr 1.1fr}}
+.sim h3{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.18em;color:var(--cyan);margin:18px 0 9px}
 .sim h3:first-child{margin-top:0}
 .choices{display:flex;flex-wrap:wrap;gap:8px}
-.choice{background:#06182c;color:var(--ink);border:2px solid rgba(46,166,255,.35);
-  border-radius:12px;padding:9px 14px;font-size:.95rem;cursor:pointer;font-family:inherit}
-.choice:hover{border-color:var(--accent)}
-.choice.on{background:var(--accent);color:#02101f;border-color:var(--accent);font-weight:700}
-.scene{background:#06182c;border-radius:14px;padding:20px;text-align:center;min-height:100%}
-.scene .desk{font-size:3rem;line-height:1.2}
-.battery{height:26px;border:2px solid var(--muted);border-radius:8px;margin:16px auto 6px;
-  max-width:320px;position:relative;overflow:hidden;background:#02101f}
-.battery i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));
-  transition:width .8s ease}
-.watts{font-size:2rem;font-weight:800}
-.watts small{font-size:.95rem;color:var(--muted);font-weight:400}
-.verdict{margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(46,166,255,.12);
-  border-left:4px solid var(--accent);text-align:left}
-.verdict.bad{border-color:var(--bad);background:rgba(255,107,107,.12)}
-.verdict.warn{border-color:var(--warn);background:rgba(255,179,71,.12)}
-.verdict.good{border-color:var(--good);background:rgba(61,220,132,.12)}
+.choice{background:rgba(4,18,36,.8);color:var(--ink);border:1px solid rgba(34,211,238,.35);
+  border-radius:12px;padding:10px 15px;font-size:.94rem;cursor:pointer;font-family:inherit;
+  transition:border-color .15s,box-shadow .15s,background .15s}
+.choice:hover{border-color:var(--cyan);box-shadow:0 0 14px rgba(34,211,238,.3)}
+.choice.on{background:linear-gradient(92deg,var(--cyan),var(--blue));color:#02101f;
+  border-color:transparent;font-weight:800;box-shadow:0 0 18px rgba(34,211,238,.55)}
+.scene{background:radial-gradient(420px 240px at 50% 0%,rgba(34,211,238,.14),transparent 70%),rgba(3,14,28,.85);
+  border:1px solid rgba(34,211,238,.2);border-radius:16px;padding:22px;text-align:center;min-height:100%}
+.scene .desk{font-size:3rem;line-height:1.2;filter:drop-shadow(0 0 14px rgba(34,211,238,.5))}
+.verdict{margin-top:16px;padding:14px 16px;border-radius:12px;background:rgba(34,211,238,.09);
+  border-left:4px solid var(--cyan);text-align:left;font-size:.97rem}
+.verdict.bad{border-color:var(--bad);background:rgba(255,107,107,.1)}
+.verdict.warn{border-color:var(--warn);background:rgba(255,179,71,.1)}
+.verdict.good{border-color:var(--good);background:rgba(61,220,132,.1)}
+/* charger power flow */
+.flowline{position:relative;height:6px;border-radius:99px;margin:20px auto 4px;max-width:380px;
+  background:rgba(147,184,216,.18);overflow:hidden}
+.flowline i{position:absolute;inset:0;border-radius:99px;
+  background:linear-gradient(90deg,transparent,var(--cyan),var(--teal),transparent);
+  background-size:45% 100%;background-repeat:no-repeat;animation:flowmove 1.1s linear infinite}
+@keyframes flowmove{from{background-position:-45% 0}to{background-position:145% 0}}
+.battery{height:28px;border:2px solid rgba(147,184,216,.7);border-radius:9px;margin:14px auto 8px;
+  max-width:340px;position:relative;overflow:hidden;background:rgba(2,8,20,.9);
+  box-shadow:inset 0 0 16px rgba(0,0,0,.7)}
+.battery::after{content:"";position:absolute;right:-9px;top:6px;width:5px;height:12px;
+  border-radius:2px;background:rgba(147,184,216,.7)}
+.battery i{position:absolute;inset:0;width:0;border-radius:6px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--teal));
+  box-shadow:0 0 18px rgba(34,211,238,.8);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.battery i::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+  background-size:60% 100%;background-repeat:no-repeat;animation:shimmer 1.6s linear infinite}
+@keyframes shimmer{from{background-position:-60% 0}to{background-position:160% 0}}
+.watts{font-size:2.5rem;font-weight:900;letter-spacing:.01em;
+  text-shadow:0 0 24px rgba(34,211,238,.65);font-variant-numeric:tabular-nums}
+.watts small{display:block;font-size:.8rem;color:var(--muted);font-weight:500;
+  font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase;text-shadow:none}
 .flow{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;
-  color:var(--muted);font-size:.92rem;margin-top:12px}
+  color:var(--muted);font-size:.9rem;margin-top:12px;font-family:var(--mono)}
 .flow b{color:var(--ink)} .flow .cap{color:var(--warn);font-weight:700}
-/* --- Posts --- */
-.posts{display:grid;gap:16px}
+/* AirTag sim */
+.map{position:relative;height:250px;border-radius:14px;overflow:hidden;
+  background:linear-gradient(rgba(34,211,238,.09) 1px,transparent 1px),
+             linear-gradient(90deg,rgba(34,211,238,.09) 1px,transparent 1px),
+             radial-gradient(360px 200px at 50% 45%,rgba(46,166,255,.16),transparent 70%),rgba(3,14,28,.9);
+  background-size:30px 30px,30px 30px,auto,auto;border:1px solid rgba(34,211,238,.2)}
+.map .pin{position:absolute;transform:translate(-50%,-50%);font-size:1.5rem;z-index:3;
+  filter:drop-shadow(0 0 10px rgba(34,211,238,.8))}
+.map .tag{left:26%;top:66%;font-size:1.9rem}
+.map .tag::after{content:"";position:absolute;inset:-16px;border-radius:50%;
+  border:2px solid rgba(34,211,238,.7);animation:ring 2s ease-out infinite}
+@keyframes ring{from{transform:scale(.45);opacity:1}to{transform:scale(1.5);opacity:0}}
+.map .phone{font-size:1.25rem;transition:opacity .5s ease}
+.map .cloud{left:80%;top:20%;font-size:1.9rem}
+.map svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.map line{stroke:var(--cyan);stroke-width:1.6;stroke-dasharray:5 6;opacity:.85;
+  animation:dash 1s linear infinite;filter:drop-shadow(0 0 5px rgba(34,211,238,.9))}
+@keyframes dash{to{stroke-dashoffset:-11}}
+.map.trail .phone,.map.trail line{opacity:0}
+.map.trail .tag::after{animation-duration:4s;border-color:rgba(255,179,71,.65)}
+.maplabel{position:absolute;left:12px;top:10px;z-index:4;font-family:var(--mono);
+  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);
+  background:rgba(2,8,20,.65);padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+.statusline{margin-top:14px;font-family:var(--mono);font-size:.88rem;color:var(--muted)}
+.statusline b{color:var(--teal)} .statusline .stale{color:var(--warn)}
+/* ---------- Posts ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.posts{display:grid;gap:16px;perspective:1100px}
 @media(min-width:640px){.posts{grid-template-columns:1fr 1fr}}
-@media(min-width:920px){.posts{grid-template-columns:1fr 1fr 1fr}}
-.post{display:flex;flex-direction:column;background:linear-gradient(160deg,var(--card2),var(--card));
-  border:1px solid rgba(46,166,255,.28);border-radius:var(--radius);overflow:hidden;color:var(--ink)}
-.post:hover{border-color:var(--accent)}
-.post .thumb{height:150px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;
-  background:radial-gradient(circle at 50% 35%,#123c66,#06182c 75%)}
+@media(min-width:960px){.posts{grid-template-columns:1fr 1fr 1fr}}
+.post{display:flex;flex-direction:column;color:var(--ink);border-radius:var(--radius);overflow:hidden;
+  background:linear-gradient(160deg,rgba(16,48,84,.6),rgba(6,22,42,.6));
+  border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:border-color .2s,box-shadow .2s;transform-style:preserve-3d;will-change:transform}
+.post:hover{border-color:rgba(34,211,238,.75);
+  box-shadow:0 16px 44px rgba(0,0,0,.5),0 0 30px rgba(34,211,238,.28)}
+.post .thumb{height:150px;display:flex;align-items:center;justify-content:center;font-size:3.4rem;position:relative;
+  background:radial-gradient(circle at 50% 32%,rgba(46,166,255,.4),rgba(4,18,36,.95) 75%)}
+.post .thumb::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 55%,rgba(2,8,20,.55))}
 .post .thumb img{width:100%;height:100%;object-fit:cover}
-.post .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.badge{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.08em;
-  text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--good);color:#02101f}
-.badge.soon{background:var(--warn)}
-.post h3{font-size:1.08rem;line-height:1.3}
+.post .body{padding:16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.badge{align-self:flex-start;font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;padding:4px 11px;border-radius:999px;background:rgba(61,220,132,.16);
+  color:var(--good);border:1px solid rgba(61,220,132,.55);box-shadow:0 0 12px rgba(61,220,132,.25)}
+.badge.soon{background:rgba(255,179,71,.14);color:var(--warn);border-color:rgba(255,179,71,.55);box-shadow:none}
+.post h3{font-size:1.07rem;line-height:1.32}
 .post p{color:var(--muted);font-size:.93rem;flex:1}
-.post .go{color:var(--accent);font-weight:700;font-size:.93rem}
-.post.soon{opacity:.75}
-/* --- Picks / About / footer --- */
-.picks{text-align:center;padding:34px 22px}
-.picks .big{font-size:2.4rem}
+.post .go{color:var(--cyan);font-weight:700;font-size:.92rem;font-family:var(--mono)}
+.post.soon{opacity:.78}
+.post.hide{display:none}
+/* ---------- Picks / About / footer ---------- */
+.picks{text-align:center;padding:38px 24px}
+.picks .big{font-size:2.6rem;filter:drop-shadow(0 0 16px rgba(139,92,246,.7))}
 .disclosure{color:var(--muted);font-size:.85rem;margin-top:16px}
 .about p{color:var(--muted);margin-bottom:12px}
 .about b{color:var(--ink)}
-footer{margin-top:64px;border-top:1px solid rgba(46,166,255,.25);padding-top:24px;
+footer{position:relative;z-index:1;margin-top:68px;border-top:1px solid var(--line);padding-top:26px;
   text-align:center;color:var(--muted);font-size:.92rem}
+footer .mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  #bgCanvas{display:none}
+}
 </style>
 </head>
 <body>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
 <header>
   <div class="nav">
-    <div class="logo">🔌 Wired <span>Goods</span></div>
-    <nav>
-      <a href="#sim">Try the sim</a>
+    <div class="logo"><span class="dot" aria-hidden="true"></span>Wired <span>Goods</span></div>
+    <nav aria-label="Site">
+      <a href="#sim">Sims</a>
       <a href="#posts">Latest posts</a>
       <a href="#picks">Product picks</a>
       <a href="#about">About</a>
@@ -108,56 +211,105 @@ footer{margin-top:64px;border-top:1px solid rgba(46,166,255,.25);padding-top:24p
 <div class="wrap">
   <!-- HERO -->
   <div class="hero">
-    <div class="plug">🔌</div>
+    <div class="eyebrow">// Real-life tech simulations</div>
+    <div class="plug" aria-hidden="true">🔌</div>
     <h1>Discover <em>Better Tech</em></h1>
     <p>🤖 AI • Gadgets • Gaming — real-life simulations that show what actually
        happens when you choose right vs. wrong, so a complete beginner gets it
        and experts still learn something. 💡 Quality tech. Better value.</p>
-    <a class="btn" href="https://www.instagram.com/wired_goods" target="_blank" rel="noopener">Follow @wired_goods on Instagram</a>
-    <a class="btn" href="https://www.tiktok.com/@wired_goods" target="_blank" rel="noopener">Follow @wired_goods on TikTok</a>
-    <a class="btn ghost" href="#sim">Try the charger sim ↓</a>
-    <div class="tags">New video every morning • New slides every evening • YouTube Shorts rolling out</div>
+    <div class="btns">
+      <a class="btn" href="https://www.instagram.com/wired_goods" target="_blank" rel="noopener">Follow @wired_goods on Instagram</a>
+      <a class="btn" href="https://www.tiktok.com/@wired_goods" target="_blank" rel="noopener">Follow @wired_goods on TikTok</a>
+      <a class="btn ghost" href="#sim">Try the sims ↓</a>
+    </div>
+    <div class="tags"><b>●</b> New slides every morning &amp; evening &nbsp;•&nbsp; YouTube Shorts rolling out</div>
   </div>
 
   <!-- USB-C CHARGER SIM -->
-  <section id="sim">
+  <section id="sim" class="reveal">
+    <div class="kicker">Sim 01 // Power</div>
     <h2>⚡ Try it: the USB-C charger sim</h2>
-    <p class="sub">Same desk, same phone. Pick your gear and watch what really happens —
+    <p class="sub">Same desk, same phone. Pick your gear and watch the power flow —
        the weakest link decides your speed, not the biggest number on the box.</p>
     <div class="card sim">
       <div class="sim-grid">
         <div>
           <h3>📱 Your device</h3>
-          <div class="choices" id="deviceChoices"></div>
+          <div class="choices" id="deviceChoices" role="group" aria-label="Device"></div>
           <h3>🔌 Your charger</h3>
-          <div class="choices" id="chargerChoices"></div>
+          <div class="choices" id="chargerChoices" role="group" aria-label="Charger"></div>
           <h3>🧵 Your cable</h3>
-          <div class="choices" id="cableChoices"></div>
+          <div class="choices" id="cableChoices" role="group" aria-label="Cable"></div>
         </div>
         <div class="scene">
-          <div class="desk" id="sceneEmoji">📱🔌</div>
-          <div class="battery"><i id="batteryFill"></i></div>
-          <div class="watts"><span id="wattsOut">–</span> <small>watts actually delivered</small></div>
+          <div class="desk" id="sceneEmoji" aria-hidden="true">💻🔌</div>
+          <div class="flowline" aria-hidden="true"><i id="flowPulse"></i></div>
+          <div class="battery" aria-hidden="true"><i id="batteryFill"></i></div>
+          <div class="watts"><span id="wattsOut">–</span><small>watts actually delivered</small></div>
           <div class="flow" id="flowOut"></div>
-          <div class="verdict" id="verdictOut">Pick a device, charger and cable to run the sim.</div>
+          <div class="verdict" id="verdictOut" aria-live="polite">Pick a device, charger and cable to run the sim.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AIRTAG SIM -->
+  <section id="airtag" class="reveal">
+    <div class="kicker">Sim 02 // Find My</div>
+    <h2>📍 Try it: the AirTag finder sim</h2>
+    <p class="sub">Your AirTag has no GPS. It whispers Bluetooth — and nearby Apple
+       devices relay its location. Drop it in two places and see the difference.</p>
+    <div class="card sim">
+      <div class="sim-grid">
+        <div>
+          <h3>📍 Where did you lose it?</h3>
+          <div class="choices" role="group" aria-label="Location">
+            <button class="choice on" id="locCity" aria-pressed="true">🏙️ Busy city café</button>
+            <button class="choice" id="locTrail" aria-pressed="false">🌲 Empty trail</button>
+          </div>
+          <div class="verdict good" id="airtagVerdict" aria-live="polite"></div>
+        </div>
+        <div class="scene" style="padding:14px">
+          <div class="map" id="airtagMap" aria-hidden="true">
+            <span class="maplabel" id="mapLabel">City // Find My network</span>
+            <svg viewBox="0 0 400 250" preserveAspectRatio="none">
+              <line x1="104" y1="165" x2="168" y2="105"/>
+              <line x1="104" y1="165" x2="210" y2="175"/>
+              <line x1="168" y1="105" x2="320" y2="50"/>
+              <line x1="210" y1="175" x2="320" y2="50"/>
+            </svg>
+            <span class="pin tag">📍</span>
+            <span class="pin phone" style="left:42%;top:42%">📱</span>
+            <span class="pin phone" style="left:52.5%;top:70%">📱</span>
+            <span class="pin phone" style="left:66%;top:34%">📲</span>
+            <span class="pin cloud">☁️</span>
+          </div>
+          <div class="statusline" id="airtagStatus" aria-live="polite"></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- LATEST POSTS -->
-  <section id="posts">
+  <section id="posts" class="reveal">
+    <div class="kicker">Feed // Latest drops</div>
     <h2>🎬 Latest posts</h2>
     <p class="sub">Every topic is a real-life simulation: choose right vs. choose wrong, side by side.</p>
+    <div class="filters" role="group" aria-label="Filter posts">
+      <button class="choice on" data-filter="all" aria-pressed="true">All</button>
+      <button class="choice" data-filter="live" aria-pressed="false">Live</button>
+      <button class="choice" data-filter="soon" aria-pressed="false">Coming soon</button>
+    </div>
     <div class="posts" id="postsGrid"></div>
   </section>
 
   <!-- PRODUCT PICKS -->
-  <section id="picks">
+  <section id="picks" class="reveal">
+    <div class="kicker">Gear // Picks</div>
     <h2>🛒 Product picks</h2>
     <p class="sub">The gear we'd actually buy, once affiliate links are live.</p>
     <div class="card picks">
-      <div class="big">🧰</div>
+      <div class="big" aria-hidden="true">🧰</div>
       <h3>Links coming soon</h3>
       <p style="color:var(--muted);max-width:480px;margin:8px auto 0">
         We're setting up affiliate partnerships (Amazon, VPNs and tech companies).
@@ -169,7 +321,8 @@ footer{margin-top:64px;border-top:1px solid rgba(46,166,255,.25);padding-top:24p
   </section>
 
   <!-- ABOUT -->
-  <section id="about">
+  <section id="about" class="reveal">
+    <div class="kicker">About // The mission</div>
     <h2>👋 About Wired Goods</h2>
     <div class="card about">
       <p><b>Wired Goods gives everyone access to the tech world</b> — software, gadgets,
@@ -189,9 +342,10 @@ footer{margin-top:64px;border-top:1px solid rgba(46,166,255,.25);padding-top:24p
   </section>
 
   <footer>
-    🔌 Wired Goods — Discover Better Tech<br>
+    <div class="mono">Wired Goods // Discover Better Tech</div>
+    <p style="margin-top:10px">🔌 Wired Goods — Discover Better Tech<br>
     <a href="https://www.instagram.com/wired_goods" target="_blank" rel="noopener">Instagram @wired_goods</a>
-    • <a href="https://www.tiktok.com/@wired_goods" target="_blank" rel="noopener">TikTok @wired_goods</a>
+    • <a href="https://www.tiktok.com/@wired_goods" target="_blank" rel="noopener">TikTok @wired_goods</a></p>
   </footer>
 </div>
 
@@ -251,22 +405,57 @@ const POSTS = [
     emoji: "💻", url: "https://www.instagram.com/wired_goods", status: "live" },
 ];
 
-/* ---------- Render posts ---------- */
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Render posts + filter + tilt ---------- */
 const grid = document.getElementById("postsGrid");
 POSTS.forEach(p => {
   const a = document.createElement("a");
   a.className = "post" + (p.status === "soon" ? " soon" : "");
+  a.dataset.status = p.status;
   a.href = p.url; a.target = "_blank"; a.rel = "noopener";
   a.innerHTML =
-    '<div class="thumb">' + (p.img ? '<img src="' + p.img + '" alt="">' : p.emoji) + "</div>" +
+    '<div class="thumb">' + (p.img ? '<img src="' + p.img + '" alt="" loading="lazy">' : p.emoji) + "</div>" +
     '<div class="body">' +
       '<span class="badge' + (p.status === "soon" ? " soon" : "") + '">' +
-        (p.status === "soon" ? "Coming soon" : "Live") + "</span>" +
+        (p.status === "soon" ? "Coming soon" : "● Live") + "</span>" +
       "<h3>" + p.title + "</h3><p>" + p.blurb + "</p>" +
       '<span class="go">' + (p.status === "soon" ? "Follow for the drop →" : "Watch on Instagram →") + "</span>" +
     "</div>";
   grid.appendChild(a);
 });
+document.querySelectorAll("[data-filter]").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("[data-filter]").forEach(b => {
+      b.classList.toggle("on", b === btn);
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    const f = btn.dataset.filter;
+    grid.querySelectorAll(".post").forEach(card =>
+      card.classList.toggle("hide", f !== "all" && card.dataset.status !== f));
+  };
+});
+if (!reducedMotion && window.matchMedia("(hover: hover)").matches) {
+  grid.querySelectorAll(".post").forEach(card => {
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = "rotateY(" + (x * 7) + "deg) rotateX(" + (-y * 7) + "deg) translateY(-3px)";
+    });
+    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+  });
+}
+
+/* ---------- Reveal on scroll ---------- */
+if (!reducedMotion && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+}
 
 /* ============================================================
    USB-C CHARGER SIM
@@ -288,20 +477,37 @@ const CABLES = [
   { id: "rated", label: "100W-rated cable",      cap: 100 },
 ];
 const pick = { device: DEVICES[2], charger: CHARGERS[2], cable: CABLES[0] };
+let shownWatts = 0, wattsAnim = null;
 
+function animateWatts(target) {
+  const el = document.getElementById("wattsOut");
+  if (reducedMotion) { shownWatts = target; el.textContent = target + "W"; return; }
+  cancelAnimationFrame(wattsAnim);
+  const from = shownWatts, start = performance.now(), dur = 550;
+  const step = now => {
+    const t = Math.min(1, (now - start) / dur);
+    shownWatts = Math.round(from + (target - from) * (1 - Math.pow(1 - t, 3)));
+    el.textContent = shownWatts + "W";
+    if (t < 1) wattsAnim = requestAnimationFrame(step);
+  };
+  wattsAnim = requestAnimationFrame(step);
+}
 function buildChoices(elId, items, key) {
   const el = document.getElementById(elId);
   items.forEach(item => {
     const b = document.createElement("button");
     b.className = "choice" + (pick[key] === item ? " on" : "");
     b.textContent = item.label;
+    b.setAttribute("aria-pressed", pick[key] === item ? "true" : "false");
     b.onclick = () => { pick[key] = item; refresh(); };
     el.appendChild(b);
   });
 }
 function markChoices(elId, items, key) {
-  [...document.getElementById(elId).children].forEach((b, i) =>
-    b.classList.toggle("on", pick[key] === items[i]));
+  [...document.getElementById(elId).children].forEach((b, i) => {
+    b.classList.toggle("on", pick[key] === items[i]);
+    b.setAttribute("aria-pressed", pick[key] === items[i] ? "true" : "false");
+  });
 }
 function refresh() {
   markChoices("deviceChoices", DEVICES, "device");
@@ -312,9 +518,12 @@ function refresh() {
   const delivered = Math.min(d.max, c.watts, k.cap);
 
   document.getElementById("sceneEmoji").textContent = d.emoji + "🔌";
-  document.getElementById("wattsOut").textContent = delivered + "W";
+  animateWatts(delivered);
   document.getElementById("batteryFill").style.width =
     Math.round(delivered / d.max * 100) + "%";
+  /* faster delivered watts = faster energy pulse */
+  document.getElementById("flowPulse").style.animationDuration =
+    (1.7 - delivered / 100 * 1.25).toFixed(2) + "s";
   document.getElementById("flowOut").innerHTML =
     "Charger <b>" + c.watts + "W</b> → Cable " +
     (k.cap < c.watts ? '<span class="cap">caps at ' + k.cap + "W</span>" : "<b>" + k.cap + "W</b>") +
@@ -349,6 +558,79 @@ buildChoices("deviceChoices", DEVICES, "device");
 buildChoices("chargerChoices", CHARGERS, "charger");
 buildChoices("cableChoices", CABLES, "cable");
 refresh();
+
+/* ============================================================
+   AIRTAG SIM — no GPS/cellular: Bluetooth whisper relayed by
+   nearby Apple devices via Find My. Busy place = fresh location;
+   empty place = silence, only last-seen.
+   ============================================================ */
+const airtagMap = document.getElementById("airtagMap");
+const airtagVerdict = document.getElementById("airtagVerdict");
+const airtagStatus = document.getElementById("airtagStatus");
+const mapLabel = document.getElementById("mapLabel");
+const locCity = document.getElementById("locCity");
+const locTrail = document.getElementById("locTrail");
+
+function setAirtag(city) {
+  locCity.classList.toggle("on", city);
+  locTrail.classList.toggle("on", !city);
+  locCity.setAttribute("aria-pressed", city ? "true" : "false");
+  locTrail.setAttribute("aria-pressed", city ? "false" : "true");
+  airtagMap.classList.toggle("trail", !city);
+  if (city) {
+    mapLabel.textContent = "City // Find My network";
+    airtagStatus.innerHTML = "Find My: <b>● location updated just now</b> — relayed by a passing iPhone";
+    airtagVerdict.className = "verdict good";
+    airtagVerdict.innerHTML = "✅ <b>Right job.</b> The AirTag whispers Bluetooth, a nearby " +
+      "iPhone, iPad or Mac hears it and anonymously reports its own location to Find My. " +
+      "Keys, bag, luggage in places full of phones? Brilliant.";
+  } else {
+    mapLabel.textContent = "Trail // no devices nearby";
+    airtagStatus.innerHTML = "Find My: <span class=\"stale\">● last seen hours ago</span> — no Apple device has passed since";
+    airtagVerdict.className = "verdict warn";
+    airtagVerdict.innerHTML = "⚠️ <b>Wrong job.</b> No GPS, no cell signal — with nobody around, " +
+      "the whisper goes unheard and the location goes stale. Live-tracking a car, a pet, or " +
+      "anything far from people needs a real GPS tracker with cell service.";
+  }
+}
+locCity.onclick = () => setAirtag(true);
+locTrail.onclick = () => setAirtag(false);
+setAirtag(true);
+
+/* ---------- Background particle circuit ---------- */
+(function () {
+  if (reducedMotion) return;
+  const cv = document.getElementById("bgCanvas"), ctx = cv.getContext("2d");
+  let W, H, pts = [];
+  function size() {
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    const n = Math.min(70, Math.floor(W * H / 26000));
+    pts = Array.from({ length: n }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35
+    }));
+  }
+  size(); addEventListener("resize", size);
+  (function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 7);
+      ctx.fillStyle = "rgba(34,211,238,.75)"; ctx.fill();
+    }
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+      if (d2 < 130 * 130) {
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = "rgba(46,166,255," + (0.16 * (1 - d2 / 16900)) + ")";
+        ctx.stroke();
+      }
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
 </script>
 </body>
 </html>
